@@ -7,6 +7,9 @@
 #include "./MCAL/RCC/RCC_CNFG.h"
 #include "./MCAL/GPIO/GPIO.h"
 #include "./MCAL/STK/STK.h"
+#include "./MCAL/USART/USART.h"
+#include "./MCAL/USART/USART_CFG.h"
+
 
 #include "./HAL/HLED/HLED_CNF.h"
 #include "./HAL/HLED/HLED.h"
@@ -39,6 +42,8 @@ int main(void)
 
   SCHED_init();
   HLCD_INIT();
+  USART_Init(USART2,&USART_arr[USART2]);
+  USART_SendData(USART2,"A");
   // SCHED_registerRunnable(&hled);
   // SCHED_registerRunnable(&swi);
 

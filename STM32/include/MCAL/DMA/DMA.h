@@ -78,11 +78,19 @@ typedef enum{
     DMA_mem2
 }DMA_enuMEMs;
 
+typedef enum{
+    DMA_8_bitwidth,
+    DMA_16_bitwidth,
+    DMA_32_bitwidth,
+    DMA_overWidth
+
+}DMA_enuWidth;
+
 typedef struct
 {
     DMA_enuDataDIR_t dataDir;
-    DMA_dataSize_t memDSize;
-    DMA_dataSize_t prphDSize;
+    DMA_enuDataSize_t memDSize;
+    DMA_enuDataSize_t prphDSize;
     DMA_enuPL_t priority;
     DMA_enuBrstCFG_t memBrst;
     DMA_enuBrstCFG_t prphBrst;
@@ -92,7 +100,7 @@ typedef struct
     DMA_enuDMAs  DMA;
     RCC_periph DMAprph;
     RCC_buses DMAbus;
-    RCC_enuClkStatus stat;
+    RCC_enuClkStatus stat; 
     uint16_t numDataReg;
     uint32_t mem0Add;
     uint32_t mem1Add;
@@ -101,8 +109,8 @@ typedef struct
 
 } DMA_strCFG_t;
 
-DMA_enuErrCode_t DMA_enuInit(const DMA_strCFG_t *);
-DMA_enuErrCode_t DMA_enuStartTransfer();
+DMA_enuErrCode_t DMA_enuInit( DMA_strCFG_t *);
+DMA_enuErrCode_t DMA_enuStartTransfer(DMA_enuWidth width,uint16_t lenght);
 DMA_enuErrCode_t DMA_enuStopTransfer();
 DMA_enuErrCode_t DMA_enuGetStreamState();
 DMA_enuErrCode_t DMA_enuRegisterCallBack();

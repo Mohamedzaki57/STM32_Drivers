@@ -1,6 +1,6 @@
 
 #include "./MCAL/RCC/RCC.h"
-#include "./MCAL/RCC/BIT_MATH.h"
+#include "./BIT_MATH.h"
 #include "./MCAL/RCC/RCC_Priv.h"
 #include "./MCAL/RCC/RCC_CNFG.h"
 ///////to select clk must be ready before

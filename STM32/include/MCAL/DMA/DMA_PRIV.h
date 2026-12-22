@@ -79,7 +79,7 @@
 #define DMDIS 2
 #define FTH 0
 ///////////////////NEEDED////////////////////
-#define REGDIFF 24
+#define REGDIFF 32
 #define HIFCR_s 4
 #define IFCR_MSK 0x410041U
 

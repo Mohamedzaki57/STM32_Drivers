@@ -63,12 +63,12 @@
 #define PSC 0
 #define GT 8
 ////////////MATH_CFG//////////////
-#define SETBIT(REG,BIT)REG|=(1U<<BIT)
-#define CLRBIT(REG,BIT)REG&=~(1U<<BIT)
-#define GETBIT(REG,BIT)REG&(1U<<BIT)
-#define SETMSK(REG,SBIT,VAL)REG|=(VAL<<SBIT)
-#define CLRMSK(REG,SBIT,VAL)REG&=~(0xFFU<<SBIT)
-#define CLRREG(REG)REG&=~(0xFFU)
+// #define SETBIT(REG,BIT)REG|=(1U<<BIT)
+// #define CLRBIT(REG,BIT)REG&=~(1U<<BIT)
+// #define GETBIT(REG,BIT)REG&(1U<<BIT)
+// #define SETMSK(REG,SBIT,VAL)REG|=(VAL<<SBIT)
+// #define CLRMSK(REG,SBIT,VAL)REG&=~(0xFFU<<SBIT)
+// #define CLRREG(REG)REG&=~(0xFFU)
 //////////NEEDED//////////////////
 #define freq_multi 100U
 #define PSC2 1U
@@ -86,8 +86,8 @@ typedef struct
     volatile uint32_t CR3;
     volatile uint32_t GTPR;
 
-} USART_REG;
+}USART_REG;
 
-USART_REG *const USARTS[3] = {(USART_REG *)0x4001000UL, (USART_REG *)0x40004400, (USART_REG *)0x400114000UL};
+USART_REG *const USARTS[3] = {(USART_REG *)0x4001000UL, (USART_REG *)0x40004400UL, (USART_REG *)0x400114000UL};
 
 #endif

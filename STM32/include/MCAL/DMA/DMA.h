@@ -1,14 +1,18 @@
 #ifndef DMA_H
 #define DMA_H
-#include<stdint.h>
-#include"./MCAL/RCC/RCC.h"
+#include <stdint.h>
+#include "./MCAL/RCC/RCC.h"
+#include"./MCAL/NVIC/NVIC.h"
 typedef enum
 {
     DMA_OK,
     DMA_FAILED,
-    DMA_INVALIDPARAM,
+    DMA_invalidparam,
     DMA_ERROR,
-    DMA_NULLPTR
+    DMA_busy,
+    DMA_nullptr,
+    DMA_EVENT_DONE,
+    DMA_EVENT_Error
 } DMA_enuErrCode_t;
 
 typedef enum
@@ -20,10 +24,10 @@ typedef enum
 
 typedef enum
 {
-    DMA_S_BYTE,
-    DMA_S_HWORD,
-    DMA_S_WORD
-} DMA_enuDataSize_t;
+    DMA_S8_BYTE,
+    DMA_S16_HWORD,
+    DMA_S32_WORD
+} DMA_enuSize_t;
 
 typedef enum
 {
@@ -66,51 +70,53 @@ typedef enum
     DMA_Stream5,
     DMA_Stream6,
     DMA_Stream7
-}DMA_enuStreams_t;
+} DMA_enuStreams_t;
 
-typedef enum{
+typedef enum
+{
     DMA1,
     DMA2
-}DMA_enuDMAs;
+} DMA_enuDMAs;
 
-typedef enum{
+typedef enum
+{
     DMA_mem1,
     DMA_mem2
-}DMA_enuMEMs;
-
-typedef enum{
-    DMA_8_bitwidth,
-    DMA_16_bitwidth,
-    DMA_32_bitwidth,
-    DMA_overWidth
-
-}DMA_enuWidth;
+} DMA_enuMEMs;
 
 typedef struct
 {
+    DMA_enuDMAs DMA;
+    RCC_periph DMAprph;
+    DMA_enuChannel_t ch;
+    DMA_enuStreams_t stream;
+    NVIC_EnableIRQ streamIRQ;
     DMA_enuDataDIR_t dataDir;
-    DMA_enuDataSize_t memDSize;
-    DMA_enuDataSize_t prphDSize;
     DMA_enuPL_t priority;
     DMA_enuBrstCFG_t memBrst;
     DMA_enuBrstCFG_t prphBrst;
     DMA_enuMEMs mem;
-    DMA_enuChannel_t ch;
-    DMA_enuStreams_t stream;
-    DMA_enuDMAs  DMA;
-    RCC_periph DMAprph;
-    RCC_buses DMAbus;
-    RCC_enuClkStatus stat; 
-    uint16_t numDataReg;
+    DMA_enuSize_t memDSize;
+    DMA_enuSize_t prphDSize;
+    uint8_t minc;
+    uint8_t pinc;
     uint32_t mem0Add;
     uint32_t mem1Add;
     uint32_t prphAdd;
-
+    uint16_t count;
 
 } DMA_strCFG_t;
 
-DMA_enuErrCode_t DMA_enuInit( DMA_strCFG_t *);
-DMA_enuErrCode_t DMA_enuStartTransfer(DMA_enuWidth width,uint16_t lenght);
+typedef void (*callback)();
+
+typedef struct{
+    callback callbck;
+    DMA_enuErrCode_t event;
+}DMA_strState_t;
+static DMA_strState_t DMA_state[2][8];
+
+DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *);
+DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG);
 DMA_enuErrCode_t DMA_enuStopTransfer();
 DMA_enuErrCode_t DMA_enuGetStreamState();
 DMA_enuErrCode_t DMA_enuRegisterCallBack();

@@ -112,7 +112,9 @@ static void USART_IRQ(USARTS_enums u)
 
     }
     if (GETBIT(USARTS[u]->SR, RXNE) && GETBIT(USARTS[u]->SR, RXNE) ) {
-        GETMSK(USARTS[u]->USART_DR,DR,rxData[u]);
+        GETMSK(USARTS[u]->USART_DR,DR,rxData[u]
+        
+        );
         rxReady[u]=1;
            // reading DR clears RXNE
         

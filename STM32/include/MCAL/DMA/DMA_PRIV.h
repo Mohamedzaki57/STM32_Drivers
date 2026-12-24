@@ -79,16 +79,13 @@
 #define DMDIS 2
 #define FTH 0
 ///////////////////NEEDED////////////////////
-#define REGDIFF 32
+#define REGDIFF 0x18
 #define HIFCR_s 4
-#define IFCR_MSK 0x410041U
-
+#define IFCR_MSK 0x3D
+#define IFCR_SHFT 6U
 
 typedef struct{
-    volatile uint32_t DMA_LISR;
-    volatile uint32_t DMA_HISR;
-    volatile uint32_t DMA_LIFCR;
-    volatile uint32_t DMA_HIFCR;
+
     volatile uint32_t DMA_SxCR;
     volatile uint32_t DMA_SxNDTR;
     volatile uint32_t DMA_SxPAR;
@@ -96,9 +93,18 @@ typedef struct{
     volatile uint32_t DMA_SxM1AR;
     volatile uint32_t DMA_SxFCR;
 
+}DMA_strStreams;
+typedef struct{
+    volatile uint32_t DMA_LISR;
+    volatile uint32_t DMA_HISR;
+    volatile uint32_t DMA_LIFCR;
+    volatile uint32_t DMA_HIFCR;
+    volatile DMA_strStreams *S[8];
 }DMA_strREGs;
 
-  DMA_strREGs *const DMAx[2]={(DMA_strREGs *)0x40026000 , (DMA_strREGs *)0x40026400};
+
+
+  DMA_strREGs *const DMAx[2]={(DMA_strREGs *)0x40026000UL , (DMA_strREGs *)0x40026400UL};
 
 
 

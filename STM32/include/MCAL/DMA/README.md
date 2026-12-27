@@ -1,7 +1,7 @@
 # DMA Prephiral
 
 ## 1. Overview
- Direct memory access (DMA) is used to provide high-speed data transfer , without CPU action ,this keep CPU resources free for other operation , but it's use the interrupts but not like the other perphiral like usart it make interrupt after the transfer complete only 
+ Direct memory access (DMA) is used to provide high-speed data transfer , without CPU action ,this keep CPU resources free for other operation , but it's use the `interrupts but not like` the ~~others~~ perphiral like usart it make **interrupt** after the transfer complete only 
 
 ---
 

@@ -4,7 +4,7 @@
 #include "./BIT_MATH.h"
 
 static const uint8_t DMA_flagShift[4] = {0, 6, 16, 22};
-
+static DMA_strState_t DMA_state[2][8];
 DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *cpy_CFG)
 {
 
@@ -21,13 +21,13 @@ DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *cpy_CFG)
 
   //////////////////HELPERS////////////////////
   // volatile  DMA_strREGs *const DMA =&DMAx[cpy_CFG->DMA];
-  volatile DMA_strStreams *Sx = &DMAx[cpy_CFG->DMA]->S[cpy_CFG->stream];
+  volatile DMA_strStreams *Sx = DMAx[cpy_CFG->DMA]->S[cpy_CFG->stream];
 
   ////////////////DMA_SxCR CFG/////////////////
 
   ///////check if the dma enabled return ////
-  if (GETBIT(Sx->DMA_SxCR, EN))
-    return DMA_busy;
+  // if (GETBIT(Sx->DMA_SxCR, EN))
+  //   return DMA_busy;
   ///////
   CLRREG(Sx->DMA_SxCR); //////clear the reg
   SETMSK(Sx->DMA_SxCR, CHSEL, cpy_CFG->ch);
@@ -42,10 +42,12 @@ DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *cpy_CFG)
     SETBIT(Sx->DMA_SxCR, MINC);
   if (cpy_CFG->pinc)
     SETBIT(Sx->DMA_SxCR, PINC);
-
+  if(cpy_CFG->mbrst)
   SETMSK(Sx->DMA_SxCR, MBURST, cpy_CFG->memBrst);
+  if(cpy_CFG->pbrst)
   SETMSK(Sx->DMA_SxCR, PBURST, cpy_CFG->prphBrst);
-  /////interrupt//////
+  
+  // ================= here i wanna to clear all inturrupt flags ============
 
   if (cpy_CFG->stream >= HIFCR_s)
     SETMSK(DMAx[cpy_CFG->DMA]->DMA_HIFCR, DMA_flagShift[(cpy_CFG->stream % HIFCR_s)], IFCR_MSK);
@@ -53,28 +55,34 @@ DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *cpy_CFG)
     SETMSK(DMAx[cpy_CFG->DMA]->DMA_LIFCR, DMA_flagShift[(cpy_CFG->stream)], IFCR_MSK);
 
   SETBIT(Sx->DMA_SxCR, TCIE);
-  SETBIT(Sx->DMA_SxCR, TEIE);
-  ///////////////////////NVIC////////////////////////////////
+  // SETBIT(Sx->DMA_SxCR, TEIE);
+  // =============== enable the nvic prephiral ====================
 
   NVIC_EnableIRQ(cpy_CFG->streamIRQ);
-  ///////////////////////////final step///////////////////////////
+  // ======================= final step to enable it but i didn't need it befor the transfer =============
   // SETBIT(Sx->DMA_SxCR, EN);
 
   return DMA_OK;
 }
 
+
 DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG)
 {
 
+  //======== gaurd checks ==============
   if (cpy_CFG == NULL)
     return DMA_nullptr;
-  
+  if(cpy_CFG->DMA > DMA2) return DMA_invalidparam;
+  if(cpy_CFG->stream > DMA_Stream7) return DMA_invalidparam;
+  if(cpy_CFG->count> 65535U) return DMA_invalidparam;
 
-  volatile DMA_strStreams *Sx = &DMAx[cpy_CFG->DMA]->S[cpy_CFG->stream];
+  // ============= mem ,preph addresses , lenght ================
+  volatile DMA_strStreams *Sx = DMAx[cpy_CFG->DMA]->S[cpy_CFG->stream];
     if (GETBIT(Sx->DMA_SxCR, EN))
     return DMA_busy;
   if (cpy_CFG->mem)
     SETREGV(Sx->DMA_SxM1AR, cpy_CFG->mem1Add);
+    
   SETREGV(Sx->DMA_SxM0AR, cpy_CFG->mem0Add);
 
     SETREGV(Sx->DMA_SxPAR, cpy_CFG->prphAdd);
@@ -87,20 +95,26 @@ DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG)
 }
 
 
-static void DMA_IRQHandler(DMA_enuDMAs d,DMA_strStreams u){
+static void DMA_IRQHandler(DMA_enuDMAs d,DMA_enuStreams_t u){
 
-  if((uint8_t)u>DMA_Stream7 || (uint8_t ) d>DMA2) return DMA_invalidparam;
+  // ============= gaurd checks ==========================
+  if((uint8_t)u>DMA_Stream7 || (uint8_t ) d>DMA2) return ;
 
-  DMA_strState_t *st=DMA_state[d][u];
+  // ============== state (callback & event) ==============
+  DMA_strState_t *st=&DMA_state[d][u];
 
-  if(st->callbck!=NULL)
-     {st->callbck();}
-
-  if(u>=HIFCR_s)
-    SETMSK(DMAx[d]->DMA_HIFCR,DMA_flagShift[u%HIFCR_s],IFCR_MSK);
+   if((uint8_t)u >=HIFCR_s)
+    SETMSK(DMAx[d]->DMA_HIFCR,DMA_flagShift[(uint8_t)u %HIFCR_s],IFCR_MSK);
   else
-         SETMSK(DMAx[d]->DMA_LIFCR,DMA_flagShift[u],IFCR_MSK);
+         SETMSK(DMAx[d]->DMA_LIFCR,DMA_flagShift[(uint8_t)u],IFCR_MSK);
 
+  st->event=DMA_EVENT_IDLE;
+  if(st->callbck!=NULL)
+     {st->callbck(st->event);}
+
+     
+
+ 
 
 }
 

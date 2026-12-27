@@ -6,6 +6,7 @@
 #include"./MCAL/RCC/RCC.h"
 #include"./MCAL/NVIC/NVIC.h"
 
+
 typedef enum{
 
     USART1 ,
@@ -46,4 +47,8 @@ typedef struct
 USART_enuErrCode_t USART_Init(USARTS_enums USARTx , USART_strCFG *loc_str);
 USART_enuErrCode_t USART_SendData(USARTS_enums USARTx , uint8_t *Data );
 USART_enuErrCode_t USART_ReceiveData(USARTS_enums USARTx , uint8_t *Data );
+USART_enuErrCode_t USART_SendBufferDMA(USARTS_enums u , uint8_t *Data  , uint16_t length);
+USART_enuErrCode_t USART_ReceiveBufferDMA(USARTS_enums u , uint8_t * Data , uint16_t  length);
+
+
 #endif

@@ -1,6 +1,8 @@
 #include "./MCAL/USART/USART_PRIV.h"
 #include "./MCAL/USART/USART.h"
 #include"./MCAL/USART/USART_CFG.h"
+#include"./MCAL/DMA/DMA.h"
+#include"./MCAL/DMA/DMA_CFG.h"
 #include"./BIT_MATH.h"
 
 static volatile uint8_t txData[USARTNUM];
@@ -99,7 +101,42 @@ USART_enuErrCode_t USART_ReceiveData(USARTS_enums u , uint8_t *Data )
    
     return USART_OK;
 }
+// ===================== usart send with dma =================
+USART_enuErrCode_t USART_SendBufferDMA(USARTS_enums u , uint8_t *Data  , uint16_t length)
+{
+// ============== gaurd checks =========================
+   if((uint8_t)u > USART2) return USART_INVALIDPARAM;
+    if(Data == NULL) return USART_INVALIDPARAM;
+    if(length > 65535) return USART_INVALIDPARAM;
+  
+  DMA_strCFG_t USART;
+   if(u==USART1) {
+       USART =DMA_strARR[DMA_REQ_USART1_TX];
+   }
+   else{
+    
+       USART=DMA_strARR[DMA_REQ_USART2_TX];
+   }
 
+   USART.prphAdd=USARTS[u]->USART_DR;
+   USART.count=length;
+   USART.pinc=1;
+
+   
+   
+}
+
+// ====================== receive buffer with dma =============
+USART_enuErrCode_t USART_ReceiveBufferDMA(USARTS_enums u , uint8_t * Data , uint16_t  length)
+{
+// ============== gaurd checks =========================
+
+    if((uint8_t)u > USART2) return USART_INVALIDPARAM;
+    if(Data == NULL) return USART_INVALIDPARAM;
+    if(length > 65535) return USART_INVALIDPARAM;
+    
+
+}
 /////////////////////////handlers for nvic//////////////////// 
 static void USART_IRQ(USARTS_enums u)
 {

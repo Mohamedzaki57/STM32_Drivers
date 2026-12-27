@@ -37,8 +37,8 @@ typedef enum{
 }SPI_enuSPIs_t;
 
 SPI_enuErrCode_t SPI_init(SPI_enuSPIs_t);
-SPI_enuErrCode_t SPI_enuSendReceive(SPI_enuSPIs_t);
-SPI_enuErrCode_t SPI_send();
+SPI_enuErrCode_t SPI_Transfer(SPI_enuSPIs_t , uint8_t );
+SPI_enuErrCode_t SPI_TransferBufferDMA(SPI_enuSPIs_t , uint8_t ,uint16_t);
 SPI_enuErrCode_t SPI_;
 
 

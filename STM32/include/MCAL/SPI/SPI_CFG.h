@@ -2,7 +2,7 @@
 #define SPI_CFG_H
 #include"./MCAL/SPI/SPI.h"
 
-const SPI_strCfg_t SPI_arr[SPINUMS]={
+static const SPI_strCfg_t  SPI_arr[SPINUMS]={
     [SPI1]={
         .clk={
             .Init_pin=GPIO_PIN4,

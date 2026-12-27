@@ -12,6 +12,7 @@ typedef enum
     DMA_busy,
     DMA_nullptr,
     DMA_EVENT_DONE,
+    DMA_EVENT_IDLE,
     DMA_EVENT_Error
 } DMA_enuErrCode_t;
 
@@ -72,6 +73,18 @@ typedef enum
     DMA_Stream7
 } DMA_enuStreams_t;
 
+// ============= THIS enum for the cofig files ========
+typedef enum{
+    DMA_REQ_USART1_TX,
+    DMA_REQ_USART1_RX,
+    DMA_REQ_USART2_TX,
+    DMA_REQ_USART2_RX,
+    DMA_REQ_SPI1_TX,
+    DMA_REQ_SPI2_RX,
+    DMA_REQ_NUM
+}DMA_enuRequest_t;
+// ============ struct for the cofig array =========
+
 typedef enum
 {
     DMA1,
@@ -90,7 +103,7 @@ typedef struct
     RCC_periph DMAprph;
     DMA_enuChannel_t ch;
     DMA_enuStreams_t stream;
-    NVIC_EnableIRQ streamIRQ;
+    NVIC_IQR_enu streamIRQ;
     DMA_enuDataDIR_t dataDir;
     DMA_enuPL_t priority;
     DMA_enuBrstCFG_t memBrst;
@@ -100,6 +113,8 @@ typedef struct
     DMA_enuSize_t prphDSize;
     uint8_t minc;
     uint8_t pinc;
+    uint8_t mbrst;
+    uint8_t pbrst;
     uint32_t mem0Add;
     uint32_t mem1Add;
     uint32_t prphAdd;
@@ -107,13 +122,13 @@ typedef struct
 
 } DMA_strCFG_t;
 
-typedef void (*callback)();
+typedef void (*callback)(DMA_enuErrCode_t err);
 
 typedef struct{
     callback callbck;
     DMA_enuErrCode_t event;
 }DMA_strState_t;
-static DMA_strState_t DMA_state[2][8];
+
 
 DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *);
 DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG);

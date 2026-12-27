@@ -1,4 +1,4 @@
-#ifndef HSERIAL_CFG_H
-#define HSERIAL_CFG_H
+#ifndef HSerial_CFG_H
+#define HSerial_CFG_H
 
 #endif

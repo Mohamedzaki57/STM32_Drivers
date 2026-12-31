@@ -30,7 +30,20 @@ void hswi(void)
   HSWITCH_Init(SWITCH_S1);
   HSWITCH_enuRunnabl(toggle2);
 }
-SCHED_strRunnables hled = {.callback = toggle, .cycle_time = 1000, .firstDelay = 2000, .priority = 0, .lastTime = 5};
+void usart(void)
+{
+  static uint8_t  a = 'a';
+    USART_SendData(USART2, &a);   /* adjust to your function's type */
+}
+void usart2 (void){
+  static uint8_t ch;
+  if(USART_ReceiveData(USART2, &ch)== USART_OK)
+  {
+    HLED_enucgLEDTOG(firstLED);
+    USART_SendData(USART2,&ch);
+  }
+}
+SCHED_strRunnables hled = {.callback = usart, .cycle_time = 10, .firstDelay = 0, .priority = 0, .lastTime = 5};
 SCHED_strRunnables swi = {.callback = hswi, .cycle_time = 10, .firstDelay = 0, .priority = 1, .lastTime = 5};
 
 int main(void)
@@ -39,13 +52,16 @@ int main(void)
   RCC_enuPeripheralCLK(GPIOCEN, CLK_ON, AHB1);
   RCC_enuPeripheralCLK(GPIOBEN, CLK_ON, AHB1);
   RCC_enuPeripheralCLK(GPIOAEN, CLK_ON, AHB1);
+  USART_Init(USART1,&USART_arr[USART1]);
 
-  SCHED_init();
-  HLCD_INIT();
-  USART_Init(USART2,&USART_arr[USART2]);
-  USART_SendData(USART2,"A");
-  // SCHED_registerRunnable(&hled);
-  // SCHED_registerRunnable(&swi);
+  //  SCHED_init();
+  // HLCD_INIT();
 
-  SCHED_Start();
+   volatile static uint8_t  a = 'A';
+    USART_SendData(USART1, &a); 
+    while(1){}
+  //  SCHED_registerRunnable(&hled);
+  //  //SCHED_registerRunnable(&swi);
+
+  //  SCHED_Start();
 }

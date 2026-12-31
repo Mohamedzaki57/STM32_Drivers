@@ -93,8 +93,8 @@ typedef enum
 
 typedef enum
 {
-    DMA_mem1,
-    DMA_mem2
+    DMA_mem0,
+    DMA_mem1
 } DMA_enuMEMs;
 
 typedef struct
@@ -130,10 +130,8 @@ typedef struct{
 }DMA_strState_t;
 
 
-DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *);
-DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG);
-DMA_enuErrCode_t DMA_enuStopTransfer();
-DMA_enuErrCode_t DMA_enuGetStreamState();
-DMA_enuErrCode_t DMA_enuRegisterCallBack();
+DMA_enuErrCode_t DMA_Init(DMA_strCFG_t *);
+DMA_enuErrCode_t DMA_Transfer(DMA_strCFG_t *cpy_CFG);
+
 
 #endif

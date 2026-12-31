@@ -418,7 +418,7 @@ RCC_errcode RCC_enuPLL_CNFG(volatile RCC_strPll *ref_str) // we can change m,n,p
   return RCC_OK;
 }
 
-RCC_errcode RCC_enuPeripheralCLK(RCC_periph prph, RCC_enuClkStatus stat, RCC_buses bus)
+RCC_errcode  RCC_enuPeripheralCLK(RCC_periph prph, RCC_enuClkStatus stat, RCC_buses bus)
 {
   if (prph < 0 || prph > 32 || stat < 0 || stat > 1 || bus < 0 || bus > 3)
   {

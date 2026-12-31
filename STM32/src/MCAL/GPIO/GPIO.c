@@ -175,15 +175,15 @@ GPIO_errCode_t GPIO_InitPin(const GPIO_strInit *str)
 {
     if (str == NULL)
         return GPIO_NULLPTR;
-    if (!GPIO_CFGOutType(str->Init_port, str->Init_pin, str->Init_outType))
+    if (GPIO_CFGOutType(str->Init_port, str->Init_pin, str->Init_outType)!= GPIO_OK)
         return GPIO_INVALIDPARAM;
-    if (!GPIO_CFGSpeed(str->Init_port, str->Init_pin, str->Init_speed))
+    if (GPIO_CFGSpeed(str->Init_port, str->Init_pin, str->Init_speed)!=GPIO_OK)
         return GPIO_INVALIDPARAM;
-    if (!GPIO_CFGPUPD(str->Init_port, str->Init_pin, str->Init_PUPD))
+    if (GPIO_CFGPUPD(str->Init_port, str->Init_pin, str->Init_PUPD)!=GPIO_OK)
         return GPIO_INVALIDPARAM;
-    if (!GPIO_enuCFGAltern(str->Init_port, str->Init_pin, str->Init_AFR))
+    if (GPIO_enuCFGAltern(str->Init_port, str->Init_pin, str->Init_AFR)!=GPIO_OK)
         return GPIO_INVALIDPARAM;
-    if (!GPIO_CFGPinMode(str->Init_port, str->Init_pin, str->Init_mode))
+    if (GPIO_CFGPinMode(str->Init_port, str->Init_pin, str->Init_mode)!=GPIO_OK)
         return GPIO_INVALIDPARAM;
 
     return GPIO_OK;

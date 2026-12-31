@@ -5,7 +5,7 @@
 
 static const uint8_t DMA_flagShift[4] = {0, 6, 16, 22};
 static DMA_strState_t DMA_state[2][8];
-DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *cpy_CFG)
+DMA_enuErrCode_t DMA_Init(DMA_strCFG_t *cpy_CFG)
 {
 
   ///////////////gaurd /checks /////////////////
@@ -66,7 +66,7 @@ DMA_enuErrCode_t DMA_enuInit(DMA_strCFG_t *cpy_CFG)
 }
 
 
-DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG)
+DMA_enuErrCode_t DMA_Transfer(DMA_strCFG_t *cpy_CFG)
 {
 
   //======== gaurd checks ==============
@@ -80,12 +80,12 @@ DMA_enuErrCode_t DMA_enuStartTransfer(DMA_strCFG_t *cpy_CFG)
   volatile DMA_strStreams *Sx = DMAx[cpy_CFG->DMA]->S[cpy_CFG->stream];
     if (GETBIT(Sx->DMA_SxCR, EN))
     return DMA_busy;
-  if (cpy_CFG->mem)
+  if (cpy_CFG->mem=DMA_mem1)
     SETREGV(Sx->DMA_SxM1AR, cpy_CFG->mem1Add);
-    
+
   SETREGV(Sx->DMA_SxM0AR, cpy_CFG->mem0Add);
 
-    SETREGV(Sx->DMA_SxPAR, cpy_CFG->prphAdd);
+  SETREGV(Sx->DMA_SxPAR, cpy_CFG->prphAdd);
 
   SETREGV(Sx->DMA_SxNDTR, cpy_CFG->count);
 
